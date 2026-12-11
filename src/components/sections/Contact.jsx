@@ -42,7 +42,7 @@ const Contact = () => {
 
   return (
     <div className="contact-layout">
-      <div data-reveal="left">
+      <div className="section-heading">
         <h2>Contact me</h2>
         <address className="contact-details">
           <a href={`mailto:${contactDetail.email}`}>{contactDetail.email}</a>
@@ -50,7 +50,7 @@ const Contact = () => {
           <a href="https://maps.app.goo.gl/wxgbiVHk3qBue9HG9">{contactDetail.location}</a>
         </address>
       </div>
-      <form className="contact-form" ref={form} onSubmit={handleSubmit(sendEmail)} noValidate data-reveal="right">
+      <form className="contact-form" ref={form} onSubmit={handleSubmit(sendEmail)} noValidate data-reveal="contact">
         {fields.map(({ name, label, type, autoComplete, rules }) => {
           const error = errors[name];
           const inputProps = {

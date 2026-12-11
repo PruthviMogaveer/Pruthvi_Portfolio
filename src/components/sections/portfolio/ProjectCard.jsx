@@ -4,7 +4,7 @@ import { projects } from "../../../constant/constant";
 const ProjectCard = () => (
   <div className="project-grid">
     {projects.map(({ id, title, desc, poster, tech, github, url }) => (
-      <article key={id} className="project-card" data-reveal>
+      <article key={id} className="project-card" data-reveal="project">
         {poster && (
           <div className="project-media">
             <img src={poster} alt="" width="640" height="360" loading="lazy" decoding="async" />

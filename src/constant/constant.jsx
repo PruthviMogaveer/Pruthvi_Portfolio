@@ -144,7 +144,7 @@ const frontendSkills = [
     reactIcon: <TbBrandReactNative size={30} className="text-blue-500" />,
     color: "border-blue-500",
   },
-  { id: "js", desc: "JS", icon: jsIcon, color: "border-yellow-400" },
+  { id: "js", desc: "JavaScript", icon: jsIcon, color: "border-yellow-400" },
   {
     id: "ts",
     desc: "TypeScript",

@@ -43,26 +43,26 @@ const caseStudies = [
 
 const Portfolio = () => (
   <div>
-    <div className="work-heading" data-reveal>
+    <div className="work-heading">
       <h2 id="work-title">Selected work</h2>
       <p>Product engineering at Trikon Software Labs</p>
     </div>
     <div className="case-grid">
-      {caseStudies.map(({ id, title, summary, contribution, outcomes, technologies }, index) => (
+      {caseStudies.map(({ id, title, summary, contribution, outcomes, technologies }) => (
         <article
           key={id}
           id={id}
           className="case-study"
           aria-labelledby={`${id}-title`}
-          data-reveal={index === 0 ? undefined : index % 2 ? "left" : "right"}
+          data-reveal="case"
         >
-          <div className="case-copy" data-reveal={index === 0 ? "left" : undefined}>
+          <div className="case-copy">
             <h3 id={`${id}-title`}>{title}</h3>
             <p>{summary}</p>
             <p>{contribution}</p>
           </div>
           {outcomes && (
-            <dl className="case-outcomes" data-reveal={index === 0 ? "right" : undefined}>
+            <dl className="case-outcomes">
               {outcomes.map(({ value, label }) => (
                 <div key={label}>
                   <dt>{label}</dt>
@@ -80,7 +80,7 @@ const Portfolio = () => (
       ))}
     </div>
     <section id="projects" className="other-projects" aria-labelledby="projects-title">
-      <h2 id="projects-title" data-reveal>Other projects</h2>
+      <h2 id="projects-title">Other projects</h2>
       <ProjectCard />
     </section>
   </div>

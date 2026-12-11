@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { MotionConfig } from "framer-motion";
 import {
   About, Contact, Education, Experience, Footer, Header, Hero, Portfolio, Skills,
@@ -7,9 +7,16 @@ import PWAPrompt from "./components/PWAPrompt";
 import OfflineNotification from "./components/OfflineNotification";
 
 function App() {
-  const [showOpening] = useState(() => !window.location.hash || window.location.hash === "#home");
+  const main = useRef(null);
 
   useLayoutEffect(() => {
+    const opening = document.getElementById("site-intro")?.getAnimations?.()[0];
+    if (opening?.effect) {
+      const { delay } = opening.effect.getTiming();
+      const remaining = Math.max(0, delay - (opening.currentTime ?? 0));
+      main.current?.style.setProperty("--opening-delay", `${remaining}ms`);
+    }
+
     const section = document.getElementById(window.location.hash.slice(1));
     section?.scrollIntoView({ behavior: "instant" });
   }, []);
@@ -17,34 +24,44 @@ function App() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
 
+    const revealInset = 112;
     const observer = new IntersectionObserver((entries) => {
       for (const { isIntersecting, target } of entries) {
         if (isIntersecting) {
+          target.removeAttribute("data-reveal-pending");
           target.setAttribute("data-revealed", "");
           observer.unobserve(target);
         }
       }
-    }, { rootMargin: "0px 0px -42px" });
+    }, { rootMargin: `0px 0px -${revealInset}px` });
 
-    document.querySelectorAll("main [data-reveal]").forEach((target) => observer.observe(target));
+    main.current?.querySelectorAll("[data-reveal]").forEach((target) => {
+      if (target.getBoundingClientRect().top >= window.innerHeight - revealInset) {
+        target.setAttribute("data-reveal-pending", "");
+        observer.observe(target);
+      } else {
+        target.removeAttribute("data-reveal-pending");
+      }
+    });
     return () => observer.disconnect();
   }, []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      {showOpening && (
-        <div className="site-intro" aria-hidden="true">
-          <div className="intro-mark">
-            <span>PM</span>
-            <div className="intro-meter" />
-          </div>
-        </div>
-      )}
+      <a
+        className="skip-link"
+        href="#main-content"
+        onFocus={() => {
+          document.getElementById("site-intro")?.setAttribute("data-dismissed", "");
+          main.current?.style.setProperty("--opening-delay", "0ms");
+        }}
+      >
+        Skip to content
+      </a>
       <Header />
       <PWAPrompt />
       <OfflineNotification />
-      <main id="main-content" tabIndex={-1} data-opening={showOpening || undefined}>
+      <main id="main-content" ref={main} tabIndex={-1}>
         <section id="home" tabIndex={-1} aria-labelledby="hero-name"><Hero /></section>
         <section id="portfolio" className="site-section" tabIndex={-1} aria-labelledby="work-title"><Portfolio /></section>
         <section id="experience" className="site-section" tabIndex={-1} aria-labelledby="experience-title"><Experience /></section>

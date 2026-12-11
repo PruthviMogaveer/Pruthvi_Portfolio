@@ -1,5 +1,12 @@
 {
   "skills": {
+    "hyperframes": {
+      "commit": "150542e6e68f5559a22f35a9c617e993d3446fd0",
+      "computedHash": "b2d47ceaa55ef6488235ba213889617a4a78dd26c2c45c98cdf4b871266d3e19",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
     "ui-ux-pro-max": {
       "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
       "computedHash": "5f678a8c5dc6cd73668cb1b69631dd0fd5b3d34570019d835bc60315f128ecaf",

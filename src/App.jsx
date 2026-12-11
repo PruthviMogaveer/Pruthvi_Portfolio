@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import {
   About, Contact, Education, Experience, Footer, Header, Hero, Portfolio, Skills,
@@ -7,6 +7,8 @@ import PWAPrompt from "./components/PWAPrompt";
 import OfflineNotification from "./components/OfflineNotification";
 
 function App() {
+  const [showOpening] = useState(() => !window.location.hash || window.location.hash === "#home");
+
   useLayoutEffect(() => {
     const section = document.getElementById(window.location.hash.slice(1));
     section?.scrollIntoView({ behavior: "instant" });
@@ -31,10 +33,18 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main-content">Skip to content</a>
+      {showOpening && (
+        <div className="site-intro" aria-hidden="true">
+          <div className="intro-mark">
+            <span>PM</span>
+            <div className="intro-meter" />
+          </div>
+        </div>
+      )}
       <Header />
       <PWAPrompt />
       <OfflineNotification />
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1} data-opening={showOpening || undefined}>
         <section id="home" tabIndex={-1} aria-labelledby="hero-name"><Hero /></section>
         <section id="portfolio" className="site-section" tabIndex={-1} aria-labelledby="work-title"><Portfolio /></section>
         <section id="experience" className="site-section" tabIndex={-1} aria-labelledby="experience-title"><Experience /></section>

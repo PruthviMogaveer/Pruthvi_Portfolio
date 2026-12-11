@@ -12,11 +12,11 @@ const skillGroups = [
 ];
 
 const Skills = () => (
-  <div className="experience-layout" data-reveal>
-    <h2>Skills</h2>
+  <div className="experience-layout">
+    <h2 data-reveal="left">Skills</h2>
     <div className="skill-grid">
       {skillGroups.map(([title, skills]) => (
-        <div key={title} className="skill-card">
+        <div key={title} className="skill-card" data-reveal="right">
           <h3>{title}</h3>
           <ul className="project-tags">
             {skills.map((skill) => <li key={skill}>{skill}</li>)}

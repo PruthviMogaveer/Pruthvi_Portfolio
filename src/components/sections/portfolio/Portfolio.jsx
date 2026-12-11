@@ -25,6 +25,20 @@ const caseStudies = [
     contribution: "I built the React and TypeScript frontend and Xano backend services, then extended the platform with eReferral.",
     outcomes: [{ value: "~75%", label: "of system architecture I designed" }],
   },
+  {
+    id: "search-assistant",
+    title: "Search Assistant",
+    summary: "A web platform for people looking to buy a business.",
+    contribution: "I delivered the app with React and Xano and integrated Outseta for authentication and payments.",
+    technologies: ["React", "Xano", "Outseta"],
+  },
+  {
+    id: "gps-tracking",
+    title: "GPS Tracking Prototype",
+    summary: "A prototype for viewing live GPS positions on a map.",
+    contribution: "I built the map interface in React and connected it to Flespi APIs through a Node.js backend.",
+    technologies: ["React", "Node.js", "Flespi"],
+  },
 ];
 
 const Portfolio = () => (
@@ -34,21 +48,34 @@ const Portfolio = () => (
       <p>Product engineering at Trikon Software Labs</p>
     </div>
     <div className="case-grid">
-      {caseStudies.map(({ id, title, summary, contribution, outcomes }) => (
-        <article key={id} id={id} className="case-study" aria-labelledby={`${id}-title`} data-reveal>
-          <div className="case-copy">
+      {caseStudies.map(({ id, title, summary, contribution, outcomes, technologies }, index) => (
+        <article
+          key={id}
+          id={id}
+          className="case-study"
+          aria-labelledby={`${id}-title`}
+          data-reveal={index === 0 ? undefined : index % 2 ? "left" : "right"}
+        >
+          <div className="case-copy" data-reveal={index === 0 ? "left" : undefined}>
             <h3 id={`${id}-title`}>{title}</h3>
             <p>{summary}</p>
             <p>{contribution}</p>
           </div>
-          <dl className="case-outcomes">
-            {outcomes.map(({ value, label }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          {outcomes && (
+            <dl className="case-outcomes" data-reveal={index === 0 ? "right" : undefined}>
+              {outcomes.map(({ value, label }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {technologies && (
+            <ul className="project-tags case-technologies" aria-label="Technologies">
+              {technologies.map((technology) => <li key={technology}>{technology}</li>)}
+            </ul>
+          )}
         </article>
       ))}
     </div>

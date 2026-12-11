@@ -1,4 +1,3 @@
-import React from "react";
 import {
   htmlIcon,
   bootstrapIcon,
@@ -37,7 +36,7 @@ import {
 
 import { FaAws } from "react-icons/fa";
 
-import { TbBrandReactNative, TbDeviceMobileCode, TbApi } from "react-icons/tb";
+import { TbBrandReactNative } from "react-icons/tb";
 import { BsDatabaseFillGear } from "react-icons/bs";
 
 // Contact
@@ -49,65 +48,17 @@ const contactDetail = {
 
 // Nav items
 const navItems = [
-  {
-    id: "home",
-    name: "Home",
-    slug: "/",
-  },
-  {
-    id: "about",
-    name: "About",
-    slug: "/about",
-  },
-  {
-    id: "experience",
-    name: "Experience",
-    slug: "/experience",
-  },
-  {
-    id: "education",
-    name: "Education",
-    slug: "/education",
-  },
-  {
-    id: "skills",
-    name: "Skills",
-    slug: "/skills",
-  },
-  {
-    id: "portfolio",
-    name: "Portfolio",
-    slug: "/portfolio",
-  },
-  {
-    id: "contact-me",
-    name: "Contact Me",
-    slug: "/contact-me",
-  },
+  { id: "portfolio", name: "Work" },
+  { id: "experience", name: "Experience" },
+  { id: "about", name: "About" },
+  { id: "contact-me", name: "Contact" },
 ];
 
 // Footer items
 const footerItems = [
-  {
-    id: "home",
-    name: "Home",
-    slug: "/",
-  },
-  {
-    id: "about",
-    name: "About",
-    slug: "/about",
-  },
-  {
-    id: "experience",
-    name: "Experience",
-    slug: "/experience",
-  },
-  {
-    id: "contact-me",
-    name: "Contact Me",
-    slug: "/contact-me",
-  },
+  ...navItems,
+  { id: "skills", name: "Skills" },
+  { id: "education", name: "Education" },
 ];
 
 // Education
@@ -129,20 +80,46 @@ const educations = [
 // Experiences
 const experiences = [
   {
-    id: 1,
-    role: "Software Engineer",
-    company: "Trikon Software Labs",
-    duration: "Oct 2024 - Present",
-    location: "Mangalore",
+    id: "engineering-manager",
+    role: "Software Engineering Manager",
+    duration: "Jul 2026 – Present",
+    highlights: [
+      "Helped scale Trikon AI Voice Agent to approximately 1,800 calls per day through backend services, real-time voice processing, and telephony integrations.",
+      "Led and mentored 5–8 engineers while contributing to architecture, sprint planning, and technical delivery.",
+    ],
     points: [
-      "Built Search Assistant, a business-buying platform using React.js, Xano, and Outseta.",
-      "Developed backend services for Tender Library in Xano to fetch and process procurement notices from the Find-a-Tender API.",
-      "Developed and deployed multiple production websites using Next.js and React.js ensuring responsive UI and performance optimization.",
-      "Designed ~75% of the system architecture for Digitized Health, integrating AWS SES, S3, Lambda, Stripe, and Mailgun.",
-      "Developed Brickloop mobile application using Expo (React Native) and Supabase, integrating Gemini API for AI-generated construction progress updates.",
-      "Architected a WhatsApp Automation SaaS Platform using Next.js, Supabase, Meta Business APIs, and Twilio.",
-      "Led frontend development for EMAS mobile app extending ERP systems, featuring Gemini API-powered OCR extraction.",
-      "Built a GPS tracking prototype using React.js, Node.js, and Flespi APIs for real-time device monitoring and map visualization.",
+      "Built full-stack features and database-backed REST APIs with React, Node.js, TypeScript, and PostgreSQL.",
+      "Built Python, Pipecat, and Gemini Live API voice pipelines over WebSockets, supporting 30+ languages, voice activity detection, interruptions, and human call transfers.",
+      "Integrated CRM and WhatsApp workflows into live calls. Implemented outbound campaigns, queues, concurrency controls, retries, webhooks, and call analytics.",
+      "Contributed to Pipecat Cloud deployment and a Neon-to-Supabase migration. Investigated production failures across backend, AI, and telephony services.",
+      "Built features for a WhatsApp Automation SaaS processing approximately 2,000 messages per day, using Next.js, Supabase, and Meta Business APIs.",
+    ],
+  },
+  {
+    id: "lead-engineer",
+    role: "Lead Software Engineer",
+    duration: "Nov 2025 – Jul 2026",
+    highlights: [
+      "Co-developed Trikon AI Voice Agent, a platform with a no-code agent builder. Built self-hosted WebSocket infrastructure and speech pipelines with under 700 ms end-to-end response latency.",
+      "Co-developed WhatsApp messaging and broadcast workflows using Next.js, Supabase, Meta Business APIs, and Twilio.",
+    ],
+    points: [
+      "Co-developed the frontend of EMAS, an Expo mobile sales app extending an ERP system, with Gemini-powered OCR for cheques and documents.",
+      "Extended Digitized Health with eReferral functionality for patient referrals and healthcare coordination.",
+    ],
+  },
+  {
+    id: "software-engineer",
+    role: "Software Engineer",
+    duration: "Oct 2024 – Nov 2025",
+    highlights: [
+      "Designed approximately 75% of the architecture for Digitized Health. Built its React, TypeScript, and Tailwind CSS frontend and Xano backend services.",
+      "Built the Brickloop web app, contributed to its Expo mobile app, integrated Supabase, and implemented Gemini-powered video progress summaries.",
+    ],
+    points: [
+      "Integrated Stripe and Mailgun, and built inbound email processing with AWS SES, S3, and Lambda before migration to Google Cloud.",
+      "Delivered Search Assistant using React, Xano, and Outseta for authentication and payments, and built and deployed additional responsive production sites.",
+      "Prototyped GPS tracking with React, Node.js, and Flespi APIs for live map visualization. Built Tender Library services in Xano to process Find-a-Tender procurement notices.",
     ],
   },
 ];
@@ -275,10 +252,19 @@ const otherSkills = [
 const projects = [
   {
     id: "blogs",
-    title: "Blogs",
-    desc: "Explore our user-friendly blogsite, where you can effortlessly create, edit, and delete your posts. Dive into a community where diverse perspectives thrive, and share the joy of expression with others.",
+    title: "Blogs Platform",
+    desc: "A blogging platform with user authentication and support for creating, editing, and managing posts.",
+    tech: ["React", "Redux", "Appwrite", "TinyMCE"],
+    github: "https://github.com/PruthviMogaveer/BLOGS",
     poster: blogsPoster,
     url: "https://blogs-pi-two.vercel.app/",
+  },
+  {
+    id: "ueb",
+    title: "UEB – Udupi Electricity Board",
+    desc: "Web application for electricity connection requests, billing management, and customer complaints.",
+    tech: ["ASP.NET", "MySQL"],
+    github: "https://github.com/PruthviMogaveer/UEB-Udupi-Electricity-Board-",
   },
   {
     id: "passwordGenerator",

@@ -1,90 +1,18 @@
-import React, { useEffect } from "react";
 import { educations } from "../../constant/constant";
-import { motion, useAnimation } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component";
-import "react-vertical-timeline-component/style.min.css";
-import SchoolIcon from "@mui/icons-material/School";
 
-const Education = () => {
-  const controls = useAnimation();
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  useEffect(() => {
-    if (inView) {
-      controls.start("visible");
-    }
-  }, [controls, inView]);
-
-  return (
-    <div
-      ref={ref}
-      className="flex flex-col justify-center items-center px-64 max-lg:px-40 max-md:px-20 max-sm:px-8 transition-all duration-1000 py-10"
-    >
-      <div className="flex flex-col justify-center items-center">
-        <h2 className="text-3xl font-extrabold text-secondary dark:text-lightwhite mb-2 max-md:text-2xl">
-          Education
-        </h2>
-        <p className="text-sm font-semibold text-primary uppercase tracking-widest">
-          My recent qualifications
-        </p>
-      </div>
-      <div className="mt-12 w-full">
-        <VerticalTimeline
-          animate={true}
-          lineColor={
-            document.documentElement.classList.contains("dark")
-              ? "#6E58E0"
-              : "#6E58E0"
-          }
-        >
-          {educations.map((education) => (
-            <VerticalTimelineElement
-              key={education.year}
-              className="vertical-timeline-element--education"
-              contentStyle={{
-                background: "transparent",
-                color: "inherit",
-                boxShadow: "none",
-                padding: "0",
-                border: "none",
-              }}
-              contentArrowStyle={{
-                display: "none",
-              }}
-              date={education.year}
-              dateClassName="text-slate-700 dark:text-slate-400 font-bold"
-              iconStyle={{ background: "#6E58E0", color: "#fff" }}
-              icon={<SchoolIcon />}
-            >
-              <div className="dark:bg-slate-800/50 bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition-all duration-300">
-                <h3 className="vertical-timeline-element-title text-xl font-bold text-secondary dark:text-lightwhite max-md:text-lg">
-                  {education.collage}
-                </h3>
-                <h4 className="vertical-timeline-element-subtitle text-md font-medium text-primary mt-1 max-md:text-sm">
-                  {education.degree}
-                </h4>
-                <p className="text-sm font-medium text-slate-500 mb-4 max-md:text-xs">
-                  {education.description}
-                </p>
-                {education.score && (
-                  <span className="inline-block mt-3 text-sm font-bold px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 text-primary dark:text-primary rounded-full">
-                    {education.score}
-                  </span>
-                )}
-              </div>
-            </VerticalTimelineElement>
-          ))}
-        </VerticalTimeline>
-      </div>
-    </div>
-  );
-};
+const Education = () => (
+  <div className="experience-layout">
+    <h2>Education</h2>
+    <ul className="experience-list">
+      {educations.map(({ collage, degree, year, score }) => (
+        <li key={degree} className="experience-card">
+          <p className="experience-date">{year}</p>
+          <h3>{degree}</h3>
+          <p className="experience-meta">{collage} · {score}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 export default Education;

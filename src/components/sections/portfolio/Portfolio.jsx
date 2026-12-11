@@ -1,29 +1,62 @@
-import React from "react";
 import ProjectCard from "./ProjectCard";
-import { motion } from "framer-motion";
 
-const Portfolio = () => {
-  return (
-    <section className="flex overflow-hidden flex-col py-20 max-md:py-8 justify-center items-center w-full transition-all duration-1000">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="flex flex-col justify-center items-center mb-16"
-      >
-        <h2 className="text-3xl font-extrabold text-secondary dark:text-lightwhite mb-2 max-md:text-2xl">
-          Portfolio
-        </h2>
-        <p className="text-sm font-semibold text-primary uppercase tracking-widest">
-          My Projects
-        </p>
-      </motion.div>
-      <div className="w-full">
-        <ProjectCard />
-      </div>
+const caseStudies = [
+  {
+    id: "voice-agent",
+    title: "Trikon AI Voice Agent",
+    summary: "A platform for building voice agents that handle live customer calls, including interruptions and handoffs to human agents.",
+    contribution: "I helped scale the platform and built real-time voice pipelines over WebSockets using Python, Pipecat, and the Gemini Live API. I also worked on call routing, campaign queues, and production monitoring.",
+    outcomes: [
+      { value: "~1,800", label: "calls per day" },
+      { value: "30+", label: "languages supported" },
+    ],
+  },
+  {
+    id: "whatsapp-automation",
+    title: "WhatsApp Automation",
+    summary: "A SaaS platform for managing WhatsApp conversations and broadcast campaigns.",
+    contribution: "I co-developed messaging and broadcast workflows with Next.js, Supabase, Meta Business APIs, and Twilio.",
+    outcomes: [{ value: "~2,000", label: "messages per day" }],
+  },
+  {
+    id: "digitized-health",
+    title: "Digitized Health",
+    summary: "A healthcare platform that helps providers coordinate patient referrals.",
+    contribution: "I built the React and TypeScript frontend and Xano backend services, then extended the platform with eReferral.",
+    outcomes: [{ value: "~75%", label: "of system architecture I designed" }],
+  },
+];
+
+const Portfolio = () => (
+  <div>
+    <div className="work-heading">
+      <h2 id="work-title">Selected work</h2>
+      <p>Product engineering at Trikon Software Labs</p>
+    </div>
+    <div className="case-grid">
+      {caseStudies.map(({ id, title, summary, contribution, outcomes }) => (
+        <article key={id} id={id} className="case-study" aria-labelledby={`${id}-title`}>
+          <div className="case-copy">
+            <h3 id={`${id}-title`}>{title}</h3>
+            <p>{summary}</p>
+            <p>{contribution}</p>
+          </div>
+          <dl className="case-outcomes">
+            {outcomes.map(({ value, label }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
+    <section id="projects" className="other-projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Other projects</h2>
+      <ProjectCard />
     </section>
-  );
-};
+  </div>
+);
 
 export default Portfolio;

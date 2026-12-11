@@ -1,4 +1,4 @@
-import profile from "./images/profile.png";
+import profile from "./images/profile.webp";
 import htmlIcon from "./images/html-5.png";
 import bootstrapIcon from "./images/bootstrap.png";
 import cssIcon from "./images/css-3.png";

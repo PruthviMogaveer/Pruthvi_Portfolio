@@ -25,25 +25,35 @@ function App() {
     if (!("IntersectionObserver" in window)) return;
 
     const revealInset = 112;
-    const observer = new IntersectionObserver((entries) => {
+    // Use separate entry and exit boundaries so a partly visible card keeps its place.
+    const entryObserver = new IntersectionObserver((entries) => {
       for (const { isIntersecting, target } of entries) {
-        if (isIntersecting) {
+        if (isIntersecting && target.hasAttribute("data-reveal-pending")) {
           target.removeAttribute("data-reveal-pending");
           target.setAttribute("data-revealed", "");
-          observer.unobserve(target);
         }
       }
-    }, { rootMargin: `0px 0px -${revealInset}px` });
+    }, { rootMargin: `-${revealInset}px 0px -${revealInset}px` });
 
-    main.current?.querySelectorAll("[data-reveal]").forEach((target) => {
-      if (target.getBoundingClientRect().top >= window.innerHeight - revealInset) {
-        target.setAttribute("data-reveal-pending", "");
-        observer.observe(target);
-      } else {
-        target.removeAttribute("data-reveal-pending");
+    const exitObserver = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) {
+          target.removeAttribute("data-revealed");
+          target.setAttribute("data-reveal-pending", "");
+        }
       }
     });
-    return () => observer.disconnect();
+
+    main.current?.querySelectorAll("[data-reveal]").forEach((target) => {
+      const { top, bottom } = target.getBoundingClientRect();
+      target.toggleAttribute("data-reveal-pending", bottom <= 0 || top >= window.innerHeight - revealInset);
+      entryObserver.observe(target);
+      exitObserver.observe(target);
+    });
+    return () => {
+      entryObserver.disconnect();
+      exitObserver.disconnect();
+    };
   }, []);
 
   return (

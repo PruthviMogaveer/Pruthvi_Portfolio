@@ -12,7 +12,7 @@ const skillGroups = [
 ];
 
 const Skills = () => (
-  <div className="experience-layout">
+  <div className="experience-layout" data-reveal>
     <h2>Skills</h2>
     <div className="skill-grid">
       {skillGroups.map(([title, skills]) => (

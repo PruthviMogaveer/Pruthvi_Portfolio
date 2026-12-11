@@ -1,7 +1,7 @@
 import { educations } from "../../constant/constant";
 
 const Education = () => (
-  <div className="experience-layout">
+  <div className="experience-layout" data-reveal>
     <h2>Education</h2>
     <ul className="experience-list">
       {educations.map(({ collage, degree, year, score }) => (

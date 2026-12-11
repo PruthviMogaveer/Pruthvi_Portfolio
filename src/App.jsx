@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import {
   About, Contact, Education, Experience, Footer, Header, Hero, Portfolio, Skills,
@@ -9,7 +9,23 @@ import OfflineNotification from "./components/OfflineNotification";
 function App() {
   useLayoutEffect(() => {
     const section = document.getElementById(window.location.hash.slice(1));
-    section?.scrollIntoView();
+    section?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (isIntersecting) {
+          target.setAttribute("data-revealed", "");
+          observer.unobserve(target);
+        }
+      }
+    }, { rootMargin: "0px 0px -42px" });
+
+    document.querySelectorAll("main [data-reveal]").forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
   }, []);
 
   return (

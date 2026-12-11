@@ -41,7 +41,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="contact-layout">
+    <div className="contact-layout" data-reveal>
       <div>
         <h2>Contact me</h2>
         <address className="contact-details">

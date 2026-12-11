@@ -2,7 +2,7 @@ import { FiDownload } from "react-icons/fi";
 import resume from "../../assets/PruthviResume.pdf";
 
 const About = () => (
-  <div className="about-layout">
+  <div className="about-layout" data-reveal>
     <div>
       <h2>About me</h2>
       <a className="site-button mt-5" href={resume} download="Pruthvi_Mogaveer_Resume.pdf">

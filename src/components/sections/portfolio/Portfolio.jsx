@@ -29,13 +29,13 @@ const caseStudies = [
 
 const Portfolio = () => (
   <div>
-    <div className="work-heading">
+    <div className="work-heading" data-reveal>
       <h2 id="work-title">Selected work</h2>
       <p>Product engineering at Trikon Software Labs</p>
     </div>
     <div className="case-grid">
       {caseStudies.map(({ id, title, summary, contribution, outcomes }) => (
-        <article key={id} id={id} className="case-study" aria-labelledby={`${id}-title`}>
+        <article key={id} id={id} className="case-study" aria-labelledby={`${id}-title`} data-reveal>
           <div className="case-copy">
             <h3 id={`${id}-title`}>{title}</h3>
             <p>{summary}</p>
@@ -53,7 +53,7 @@ const Portfolio = () => (
       ))}
     </div>
     <section id="projects" className="other-projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Other projects</h2>
+      <h2 id="projects-title" data-reveal>Other projects</h2>
       <ProjectCard />
     </section>
   </div>

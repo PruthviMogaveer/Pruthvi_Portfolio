@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useMotionValueEvent, useScroll } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
 import DarkModeToggle from "../DarkModeToggle";
 import { navItems } from "../../constant/constant";
@@ -6,6 +7,11 @@ import { navItems } from "../../constant/constant";
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
+  const progressBar = useRef(null);
+  const { scrollYProgress } = useScroll();
+  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    if (progressBar.current) progressBar.current.style.transform = `scaleX(${progress})`;
+  });
 
   return (
     <header
@@ -37,6 +43,7 @@ const Header = () => {
         </nav>
         <DarkModeToggle />
       </div>
+      <div ref={progressBar} className="reading-progress" aria-hidden="true" />
     </header>
   );
 };

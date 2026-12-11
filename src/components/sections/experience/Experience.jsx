@@ -3,14 +3,14 @@ import { experiences } from "../../../constant/constant";
 
 const Experience = () => (
   <div className="experience-layout">
-    <div>
+    <div data-reveal>
       <h2 id="experience-title">Experience</h2>
       <p className="experience-company">Trikon Software Labs</p>
       <p className="experience-meta">Mangalore, India · Oct 2024 – Present</p>
     </div>
     <ol className="experience-list">
       {experiences.map(({ id, role, duration, highlights, points }) => (
-        <li key={id} className="experience-card">
+        <li key={id} className="experience-card" data-reveal>
           <p className="experience-date">{duration}</p>
           <h3>{role}</h3>
           <ul>

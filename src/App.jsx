@@ -1,68 +1,87 @@
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { MotionConfig } from "framer-motion";
 import {
-  About,
-  Contact,
-  Education,
-  Experience,
-  Footer,
-  Header,
-  Hero,
-  Portfolio,
-  Skills,
-  AnimatedBackground,
+  About, Contact, Education, Experience, Footer, Header, Hero, Portfolio, Skills,
 } from "./components";
-import Fade from "react-reveal/Fade";
 import PWAPrompt from "./components/PWAPrompt";
 import OfflineNotification from "./components/OfflineNotification";
 
 function App() {
+  const main = useRef(null);
+
+  useLayoutEffect(() => {
+    const opening = document.getElementById("site-intro")?.getAnimations?.()[0];
+    if (opening?.effect) {
+      const { delay } = opening.effect.getTiming();
+      const remaining = Math.max(0, delay - (opening.currentTime ?? 0));
+      main.current?.style.setProperty("--opening-delay", `${remaining}ms`);
+    }
+
+    const section = document.getElementById(window.location.hash.slice(1));
+    section?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
+    const revealInset = 112;
+    // Use separate entry and exit boundaries so a partly visible card keeps its place.
+    const entryObserver = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (isIntersecting && target.hasAttribute("data-reveal-pending")) {
+          target.removeAttribute("data-reveal-pending");
+          target.setAttribute("data-revealed", "");
+        }
+      }
+    }, { rootMargin: `-${revealInset}px 0px -${revealInset}px` });
+
+    const exitObserver = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) {
+          target.removeAttribute("data-revealed");
+          target.setAttribute("data-reveal-pending", "");
+        }
+      }
+    });
+
+    main.current?.querySelectorAll("[data-reveal]").forEach((target) => {
+      const { top, bottom } = target.getBoundingClientRect();
+      target.toggleAttribute("data-reveal-pending", bottom <= 0 || top >= window.innerHeight - revealInset);
+      entryObserver.observe(target);
+      exitObserver.observe(target);
+    });
+    return () => {
+      entryObserver.disconnect();
+      exitObserver.disconnect();
+    };
+  }, []);
+
   return (
-    <>
-      <AnimatedBackground />
+    <MotionConfig reducedMotion="user">
+      <a
+        className="skip-link"
+        href="#main-content"
+        onFocus={() => {
+          document.getElementById("site-intro")?.setAttribute("data-dismissed", "");
+          main.current?.style.setProperty("--opening-delay", "0ms");
+        }}
+      >
+        Skip to content
+      </a>
+      <Header />
       <PWAPrompt />
       <OfflineNotification />
-      <div className="w-full">
-        <div className="w-full fixed md:top-0 max-md:bottom-0 max-md:bg-lightwhite bg-white dark:bg-secondary dark:max-md:bg-secondary max-md:rounded-t-xl max-md:shadow-menu dark:max-md:shadow-darkmenu z-50">
-          <Fade top duration={1300}>
-            <Header />
-          </Fade>
-        </div>
-        <div className="relative w-full min-h-screen flex flex-col space-y-16 max-md:space-y-12">
-          <section id="home" className="h-[36rem] scroll-mt-20">
-            <Hero />
-          </section>
-
-          <section id="about" className="min-h-screen scroll-mt-20">
-            <About />
-          </section>
-
-          <section id="experience" className="min-h-screen scroll-mt-20">
-            <Experience />
-          </section>
-
-          <section id="education" className="min-h-screen scroll-mt-20">
-            <Education />
-          </section>
-
-          <section id="skills" className="min-h-screen scroll-mt-20">
-            <Skills />
-          </section>
-
-          <section id="portfolio" className="min-h-screen scroll-mt-20">
-            <Portfolio />
-          </section>
-          <section id="contact-me" className="min-h-screen scroll-mt-20">
-            <Fade left duration={1300}>
-              <Contact />
-            </Fade>
-          </section>
-        </div>
-        <div id="footer" className="relative">
-          <Fade bottom duration={1300}>
-            <Footer />
-          </Fade>
-        </div>
-      </div>
-    </>
+      <main id="main-content" ref={main} tabIndex={-1}>
+        <section id="home" tabIndex={-1} aria-labelledby="hero-name"><Hero /></section>
+        <section id="portfolio" className="site-section" tabIndex={-1} aria-labelledby="work-title"><Portfolio /></section>
+        <section id="experience" className="site-section" tabIndex={-1} aria-labelledby="experience-title"><Experience /></section>
+        <section id="about" className="site-section" tabIndex={-1}><About /></section>
+        <section id="skills" className="site-section"><Skills /></section>
+        <section id="education" className="site-section"><Education /></section>
+        <section id="contact-me" className="site-section" tabIndex={-1}><Contact /></section>
+      </main>
+      <div id="footer"><Footer /></div>
+    </MotionConfig>
   );
 }
 

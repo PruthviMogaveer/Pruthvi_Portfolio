@@ -70,12 +70,12 @@ export default defineConfig({
         shortcuts: [
           {
             name: 'About',
-            url: '/about',
+            url: '/#about',
             icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }]
           },
           {
             name: 'Projects',
-            url: '/projects',
+            url: '/#portfolio',
             icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }]
           }
         ],

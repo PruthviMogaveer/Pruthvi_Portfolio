@@ -2,10 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta charset="utf-8" />
-    <link rel="icon" href="/public/favicon.png" />
+    <link rel="icon" href="/favicon.png" />
     <meta
       name="google-site-verification"
       content="ZApYVEroxPzO_ZJUc4Xf67BS4CosHcEUvz4ct4XSSCU"
@@ -13,16 +11,12 @@
 
     <meta
       name="description"
-      content="Web site created using react.js and tailwindcss"
-    />
-    <meta
-      name="description"
-      content="Welcome to my digital playground, where creativity meets functionality. As a passionate Web Developer, I thrive on crafting captivating online experiences. I specialize in transforming ideas into visually stunning and interactive websites."
+      content="Pruthvi Mogaveer builds full-stack applications, backend services, and real-time voice AI. Explore his projects, experience, and resume."
     />
     <meta itemprop="name" content="Pruthvi Mogaveer | Portfolio" />
     <meta
       itemprop="description"
-      content="Welcome to my digital playground, where creativity meets functionality. As a passionate Web Developer, I thrive on crafting captivating online experiences. I specialize in transforming ideas into visually stunning and interactive websites."
+      content="Pruthvi Mogaveer builds full-stack applications, backend services, and real-time voice AI. Explore his projects, experience, and resume."
     />
     <meta
       itemprop="image"
@@ -36,7 +30,7 @@
     <meta property="og:title" content="Pruthvi Mogaveer | Portfolio" />
     <meta
       property="og:description"
-      content="Welcome to my digital playground, where creativity meets functionality. As a passionate Web Developer, I thrive on crafting captivating online experiences. I specialize in transforming ideas into visually stunning and interactive websites."
+      content="Pruthvi Mogaveer builds full-stack applications, backend services, and real-time voice AI. Explore his projects, experience, and resume."
     />
     <meta
       property="og:image"
@@ -59,7 +53,7 @@
     <meta name="twitter:title" content="Pruthvi Mogaveer | Portfolio" />
     <meta
       name="twitter:description"
-      content="Welcome to my digital playground, where creativity meets functionality. As a passionate Web Developer, I thrive on crafting captivating online experiences. I specialize in transforming ideas into visually stunning and interactive websites."
+      content="Pruthvi Mogaveer builds full-stack applications, backend services, and real-time voice AI. Explore his projects, experience, and resume."
     />
     <meta
       name="twitter:image"
@@ -71,12 +65,7 @@
     />
     <meta name="twitter:domain" content="pruthvi-portfolio-snowy.vercel.app" />
     <title>Pruthvi Mogaveer | Portfolio</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#6E58E0" />
-    <meta
-      name="description"
-      content="Pruthvi Portfolio - Developer Portfolio"
-    />
 
     <!-- Apple specific tags -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -92,8 +81,15 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="mask-icon" href="/favicon.png" color="#ffffff" />
   </head>
-  <body class="overflow-x-hidden w-screen">
-    <div id="root" class="transition-all duration-500"></div>
+  <body>
+    <div id="site-intro" class="site-intro" hidden aria-hidden="true">
+      <div class="intro-mark">
+        <span>PM</span>
+        <p>Loading portfolio</p>
+        <div class="intro-meter"></div>
+      </div>
+    </div>
+    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
